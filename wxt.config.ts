@@ -2,6 +2,11 @@ import { defineConfig } from 'wxt';
 
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
+  vite: (env) => ({
+    esbuild: {
+      pure: env.mode === 'production' ? ['console.log', 'console.debug'] : [],
+    },
+  }),
   manifest: ({ browser }) => ({
     name: 'Browser Code',
     description: 'Edit web pages with AI assistance - Claude Code for the browser',
